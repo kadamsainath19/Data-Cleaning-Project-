@@ -12,21 +12,17 @@ python -m pip install -r requirement.txt
 streamlit run app.py
 ```
 
-## Configure the admin account
+## Admin access
 
-Set both environment variables before starting the app. The admin account is
-created on first startup when it does not already exist. Passwords must be at
-least 12 characters.
+This repository contains no default admin username or password. An admin
+account is created only when both `ADMIN_EMAIL` and `ADMIN_PASSWORD` are
+configured in the running app's private environment. Set these values only in
+your local environment or your hosting provider's private secrets settings;
+never commit or publish them.
 
-```powershell
-$env:ADMIN_EMAIL = "admin@example.com"
-$env:ADMIN_PASSWORD = "use-a-long-unique-password"
-streamlit run app.py
-```
-
-Sign in with those credentials, then select **Admin** in the sidebar. The
-dashboard shows registered accounts and stored upload metadata; it does not
-expose uploaded file contents.
+Users who register through the app receive regular user accounts. Only the
+configured admin account can see the **Admin** page, which shows account and
+upload metadata but not uploaded file contents.
 
 By default, the database is `data_quality.db` beside the app. Set
 `DATA_QUALITY_DB` to use a different path. The database contains uploaded data
